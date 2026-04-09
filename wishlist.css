@@ -1,0 +1,197 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background-color: #1a1a1a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #f0a500;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #f0a500;
+}
+
+.account-icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #f0a500;
+  margin-right: 14px;
+}
+
+.cart-icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #f0a500;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #1a1a1a;
+  color: #666666;
+  font-size: 14px;
+  margin-top: 40px;
+}
+
+/* ===== WISHLIST HERO ===== */
+.wishlist-hero {
+  text-align: center;
+  padding: 80px 20px 40px;
+  background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+}
+
+.wishlist-hero h1 {
+  font-size: 48px;
+  font-weight: 900;
+  color: #f0a500;
+}
+
+.wishlist-hero p {
+  font-size: 18px;
+  color: #aaaaaa;
+  margin-top: 12px;
+}
+
+/* ===== WISHLIST GRID ===== */
+.wishlist-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  padding: 40px;
+}
+
+/* ===== WISH CARD ===== */
+.wish-card {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 20px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.wish-card:hover {
+  transform: translateY(-8px);
+}
+
+.wish-card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.wish-card h3 {
+  margin: 12px 0 6px;
+  font-size: 17px;
+  color: #fff;
+}
+
+.wish-card .price {
+  color: #f0a500;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+/* ===== WISHLIST BUTTONS ===== */
+.wish-card .add-btn {
+  width: 100%;
+  padding: 10px;
+  background: #f0a500;
+  color: #000;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-bottom: 8px;
+}
+
+.wish-card .add-btn:hover {
+  background: #fff;
+}
+
+.wish-card .remove-btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: #cc0000;
+  border: 1px solid #cc0000;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.wish-card .remove-btn:hover {
+  background: #cc0000;
+  color: #fff;
+}
+
+/* ===== EMPTY MESSAGE ===== */
+.empty-msg {
+  text-align: center;
+  padding: 80px 20px;
+  color: #aaaaaa;
+  font-size: 20px;
+  display: none;
+}
+
+.empty-msg span {
+  font-size: 50px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.empty-msg a {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: #f0a500;
+  color: #000;
+  border-radius: 25px;
+  font-weight: 700;
+  text-decoration: none;
+}

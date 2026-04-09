@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Products - The Kick Hub</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background-color: #0f0f0f; color: #fff; font-family: 'Segoe UI', sans-serif; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 40px; background-color: #1a1a1a; position: sticky; top: 0; z-index: 100;
+    }
+    nav .logo { font-size: 26px; font-weight: 800; color: #f0a500; }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul li a { color: #fff; text-decoration: none; font-size: 15px; transition: color 0.3s; }
+    nav ul li a:hover { color: #f0a500; }
+    .account-icon { font-size: 22px; cursor: pointer; color: #f0a500; margin-right: 14px; }
+    .cart-icon { font-size: 22px; cursor: pointer; color: #f0a500; }
+    .page-title { text-align: center; padding: 50px 20px 20px; }
+    .page-title h1 { font-size: 42px; font-weight: 900; color: #f0a500; }
+    .page-title p { font-size: 18px; color: #aaa; margin-top: 10px; }
+    .filters { display: flex; justify-content: center; gap: 15px; padding: 30px 20px; }
+    .filter-btn {
+      padding: 10px 28px; border: 2px solid #f0a500;
+      background: transparent; color: #f0a500; border-radius: 25px;
+      font-size: 15px; font-weight: 600; cursor: pointer; transition: 0.3s;
+    }
+    .filter-btn:hover, .filter-btn.active { background: #f0a500; color: #000; }
+    .products-grid {
+      display: flex; flex-direction: row; flex-wrap: wrap;
+      gap: 25px; justify-content: center; padding: 20px 40px 60px;
+    }
+    .card {
+      background: #1a1a1a; border-radius: 16px; padding: 20px;
+      width: 220px; display: flex; flex-direction: column;
+      align-items: center; text-align: center; transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-8px); }
+    .card img { width: 100%; border-radius: 10px; height: 180px; object-fit: cover; }
+    .card h3 { margin: 12px 0 6px; font-size: 17px; color: #fff; }
+    .card .price { color: #f0a500; font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+    .size-options { width: 100%; margin-bottom: 12px; }
+    .size-label { color: #aaa; font-size: 13px; margin-bottom: 8px; text-align: left; }
+    .sizes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    .sizes span {
+      padding: 5px 10px; border: 1px solid #f0a500;
+      border-radius: 6px; color: #f0a500; font-size: 13px;
+      cursor: pointer; transition: 0.3s;
+    }
+    .sizes span:hover, .sizes span.selected { background: #f0a500; color: #000; font-weight: 700; }
+    .card button {
+      margin-top: 8px; width: 100%; padding: 10px;
+      background: #f0a500; color: #000; border: none;
+      border-radius: 20px; font-weight: 700; cursor: pointer; transition: 0.3s;
+    }
+    .card button:hover { background: #fff; }
+    .card.hidden { display: none; }
+    footer { text-align: center; padding: 25px; background: #1a1a1a; color: #666; font-size: 14px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">👟 The Kick Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    </ul>
+    <div class="account-icon" onclick="window.location.href='account.html'" style="cursor:pointer;">
+      👤 <span id="account-name"></span>
+    </div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'" style="cursor:pointer;">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <section class="page-title">
+    <h1>Our Collection</h1>
+    <p>Find your perfect pair</p>
+  </section>
+
+  <section class="filters">
+    <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+    <button class="filter-btn" onclick="filterProducts('men')">Men</button>
+    <button class="filter-btn" onclick="filterProducts('women')">Women</button>
+    <button class="filter-btn" onclick="filterProducts('kids')">Kids</button>
+  </section>
+
+  <section class="products-grid">
+
+    <!-- ===== MEN 5 SHOES ===== -->
+    <div class="card" data-category="men">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="Men Shoe"/>
+      <h3>AirMax Pro</h3>
+      <p class="price">$120</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">40</span>
+          <span onclick="selectSize(this)">41</span>
+          <span onclick="selectSize(this)">42</span>
+          <span onclick="selectSize(this)">43</span>
+        </div>
+      </div>
+      <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="men">
+      <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&h=300&fit=crop" alt="Men Shoe"/>
+      <h3>Speed Boost</h3>
+      <p class="price">$110</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">40</span>
+          <span onclick="selectSize(this)">41</span>
+          <span onclick="selectSize(this)">42</span>
+          <span onclick="selectSize(this)">43</span>
+        </div>
+      </div>
+      <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="men">
+      <img src="https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=400&h=300&fit=crop" alt="Men Shoe"/>
+      <h3>Urban Kick</h3>
+      <p class="price">$100</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">40</span>
+          <span onclick="selectSize(this)">41</span>
+          <span onclick="selectSize(this)">42</span>
+          <span onclick="selectSize(this)">43</span>
+        </div>
+      </div>
+    <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="men">
+      <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400&h=300&fit=crop" alt="Men Shoe"/>
+      <h3>Street Runner</h3>
+      <p class="price">$95</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">40</span>
+          <span onclick="selectSize(this)">41</span>
+          <span onclick="selectSize(this)">42</span>
+          <span onclick="selectSize(this)">43</span>
+        </div>
+      </div>
+      <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="men">
+      <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=400&h=300&fit=crop" alt="Men Shoe"/>
+      <h3>Classic Force</h3>
+      <p class="price">$90</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">40</span>
+          <span onclick="selectSize(this)">41</span>
+          <span onclick="selectSize(this)">42</span>
+          <span onclick="selectSize(this)">43</span>
+        </div>
+      </div>
+     <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <!-- ===== WOMEN 5 SHOES ===== -->
+    <div class="card" data-category="women">
+      <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&h=300&fit=crop" alt="Women Shoe"/>
+      <h3>Glam Walker</h3>
+      <p class="price">$95</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">36</span>
+          <span onclick="selectSize(this)">37</span>
+          <span onclick="selectSize(this)">38</span>
+          <span onclick="selectSize(this)">39</span>
+        </div>
+      </div>
+      <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="women">
+      <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?w=400&h=300&fit=crop" alt="Women Shoe"/>
+      <h3>Rose Runner</h3>
+      <p class="price">$85</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">36</span>
+          <span onclick="selectSize(this)">37</span>
+          <span onclick="selectSize(this)">38</span>
+          <span onclick="selectSize(this)">39</span>
+        </div>
+      </div>
+   <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="women">
+      <img src="https://images.unsplash.com/photo-1581101767113-1677fc2beaa8?w=400&h=300&fit=crop" alt="Women Shoe"/>
+      <h3>Pink Stride</h3>
+      <p class="price">$80</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">36</span>
+          <span onclick="selectSize(this)">37</span>
+          <span onclick="selectSize(this)">38</span>
+          <span onclick="selectSize(this)">39</span>
+        </div>
+      </div>
+      <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="women">
+      <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=400&h=300&fit=crop" alt="Women Shoe"/>
+      <h3>Soft Step</h3>
+      <p class="price">$75</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">36</span>
+          <span onclick="selectSize(this)">37</span>
+          <span onclick="selectSize(this)">38</span>
+          <span onclick="selectSize(this)">39</span>
+        </div>
+      </div>
+      <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="women">
+      <img src="https://images.unsplash.com/photo-1596703263926-eb0762ee17e4?w=400&h=300&fit=crop" alt="Women Shoe"/>
+      <h3>Lady Flex</h3>
+      <p class="price">$70</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">36</span>
+          <span onclick="selectSize(this)">37</span>
+          <span onclick="selectSize(this)">38</span>
+          <span onclick="selectSize(this)">39</span>
+        </div>
+      </div>
+    <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <!-- ===== KIDS 5 SHOES ===== -->
+    <div class="card" data-category="kids">
+      <img src="https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400&h=300&fit=crop" alt="Kids Shoe"/>
+      <h3>Mini Kick</h3>
+      <p class="price">$60</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">30</span>
+          <span onclick="selectSize(this)">31</span>
+          <span onclick="selectSize(this)">32</span>
+          <span onclick="selectSize(this)">33</span>
+        </div>
+      </div>
+      <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+    <div class="card" data-category="kids">
+  <img src="https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?w=400&h=300&fit=crop" alt="Kids Shoe"/>
+  <h3>Tiny Steps</h3>
+  <p class="price">$55</p>
+  <div class="size-options">
+    <p class="size-label">Size:</p>
+    <div class="sizes">
+      <span onclick="selectSize(this)">30</span>
+      <span onclick="selectSize(this)">31</span>
+      <span onclick="selectSize(this)">32</span>
+      <span onclick="selectSize(this)">33</span>
+    </div>
+  </div>
+ <button onclick="addToCart(this)">Add to Cart</button>
+  <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+</div>
+
+   <div class="card" data-category="kids">
+  <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?w=400&h=300&fit=crop" alt="Kids Shoe"/>
+  <h3>Jump Joy</h3>
+  <p class="price">$50</p>
+  <div class="size-options">
+    <p class="size-label">Size:</p>
+    <div class="sizes">
+      <span onclick="selectSize(this)">30</span>
+      <span onclick="selectSize(this)">31</span>
+      <span onclick="selectSize(this)">32</span>
+      <span onclick="selectSize(this)">33</span>
+    </div>
+  </div>
+ <button onclick="addToCart(this)">Add to Cart</button>
+  <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+</div>
+
+    <div class="card" data-category="kids">
+  <img src="https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400&h=300&fit=crop" alt="Kids Shoe"/>
+  <h3>Fun Run</h3>
+  <p class="price">$45</p>
+  <div class="size-options">
+    <p class="size-label">Size:</p>
+    <div class="sizes">
+      <span onclick="selectSize(this)">30</span>
+      <span onclick="selectSize(this)">31</span>
+      <span onclick="selectSize(this)">32</span>
+      <span onclick="selectSize(this)">33</span>
+    </div>
+  </div>
+  <button onclick="addToCart(this)">Add to Cart</button>
+  <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+</div>
+    <div class="card" data-category="kids">
+      <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&h=300&fit=crop" alt="Kids Shoe"/>
+      <h3>Star Kick</h3>
+      <p class="price">$40</p>
+      <div class="size-options">
+        <p class="size-label">Size:</p>
+        <div class="sizes">
+          <span onclick="selectSize(this)">30</span>
+          <span onclick="selectSize(this)">31</span>
+          <span onclick="selectSize(this)">32</span>
+          <span onclick="selectSize(this)">33</span>
+        </div>
+      </div>
+      <button onclick="addToCart(this)">Add to Cart</button>
+      <button onclick="addToWishlist(this)">❤️ Wishlist</button>
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2025 The Kick Hub. All rights reserved.</p>
+  </footer>
+
+  <script src="product.js"></script>
+  <script>
+    function updateAccountName() {
+      var profile = JSON.parse(localStorage.getItem('userProfile')) || { name: '' };
+      var span = document.getElementById('account-name');
+      if (span) span.textContent = profile.name ? ' ' + profile.name : '';
+    }
+    // Ensure cart counter is in sync on product page
+    window.addEventListener('load', function() {
+      if (typeof updateCartCounter === 'function') {
+        updateCartCounter();
+      }
+      updateAccountName();
+    });
+  </script>
+
+</body>
+</html>

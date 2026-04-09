@@ -1,0 +1,202 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background-color: #1a1a1a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #f0a500;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #f0a500;
+}
+
+.cart-icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #f0a500;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #1a1a1a;
+  color: #666666;
+  font-size: 14px;
+  margin-top: 40px;
+}
+
+/* ===== LOGIN HERO ===== */
+.login-hero {
+  text-align: center;
+  padding: 80px 20px 40px;
+  background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+}
+
+.login-hero h1 {
+  font-size: 48px;
+  font-weight: 900;
+  color: #f0a500;
+}
+
+.login-hero p {
+  font-size: 18px;
+  color: #aaaaaa;
+  margin-top: 12px;
+}
+
+/* ===== LOGIN SECTION ===== */
+.login-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: center;
+  padding: 60px 40px;
+}
+
+/* ===== LOGIN FORM ===== */
+.login-form {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 40px;
+  width: 550px;
+}
+
+.login-form h2 {
+  font-size: 22px;
+  color: #f0a500;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px;
+  background: #0f0f0f;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.form-group input:focus {
+  border-color: #f0a500;
+  outline: none;
+}
+
+.login-form button {
+  width: 100%;
+  padding: 14px;
+  background: #f0a500;
+  color: #000000;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 20px;
+}
+
+.login-form button:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ===== LOGIN SUMMARY ===== */
+.login-summary {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 40px;
+  width: 300px;
+  height: fit-content;
+}
+
+.login-summary h2 {
+  font-size: 22px;
+  color: #f0a500;
+  margin-bottom: 25px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  color: #aaaaaa;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.summary-item.total {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #333333;
+  margin: 15px 0;
+}
+
+.login-summary p {
+  font-size: 14px;
+  color: #aaaaaa;
+  margin-top: 20px;
+}
+
+.login-summary a {
+  color: #f0a500;
+  text-decoration: none;
+}
+
+.login-summary a:hover {
+  text-decoration: underline;
+}

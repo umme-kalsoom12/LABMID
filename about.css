@@ -1,0 +1,150 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  background-color: #0f0f0f;
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background-color: #1a1a1a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #f0a500;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #f0a500;
+}
+
+.account-icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #f0a500;
+  margin-right: 14px;
+}
+
+.cart-icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #f0a500;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #1a1a1a;
+  color: #666666;
+  font-size: 14px;
+  margin-top: 40px;
+}
+
+/* ===== ABOUT HERO ===== */
+.about-hero {
+  text-align: center;
+  padding: 80px 20px 40px;
+  background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+}
+
+.about-hero h1 {
+  font-size: 48px;
+  font-weight: 900;
+  color: #f0a500;
+}
+
+.about-hero p {
+  font-size: 18px;
+  color: #aaaaaa;
+  margin-top: 12px;
+}
+
+/* ===== BRAND STORY ===== */
+.brand-story {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  padding: 60px 40px;
+}
+
+.story-box {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 30px;
+  width: 300px;
+  transition: transform 0.3s;
+}
+
+.story-box:hover {
+  transform: translateY(-8px);
+}
+
+.story-box h2 {
+  font-size: 22px;
+  color: #f0a500;
+  margin-bottom: 15px;
+}
+
+.story-box p {
+  font-size: 15px;
+  color: #aaaaaa;
+  line-height: 1.7;
+}
+
+/* ===== STATS SECTION ===== */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+  padding: 50px 40px;
+  background: #1a1a1a;
+}
+
+.stat-box {
+  text-align: center;
+  width: 150px;
+}
+
+.stat-box h3 {
+  font-size: 42px;
+  font-weight: 900;
+  color: #f0a500;
+}
+
+.stat-box p {
+  font-size: 15px;
+  color: #aaaaaa;
+  margin-top: 8px;
+}

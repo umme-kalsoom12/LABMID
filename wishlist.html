@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wishlist - The Kick Hub</title>
+  <link rel="stylesheet" href="wishlist.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">👟 The Kick Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    </ul>
+    <div class="account-icon" onclick="window.location.href='account.html'" style="cursor:pointer;">
+      👤 <span id="account-name"></span>
+    </div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'" style="cursor:pointer;">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="wishlist-hero">
+    <h1>❤️ My Wishlist</h1>
+    <p>Shoes you love — saved for later!</p>
+  </section>
+
+  <!-- EMPTY MESSAGE -->
+  <div class="empty-msg" id="emptyMsg">
+    <span>💔</span>
+    Your wishlist is empty!
+    <a href="products.html">Browse Shoes</a>
+  </div>
+
+  <!-- WISHLIST GRID -->
+  <section class="wishlist-grid" id="wishlistGrid">
+    <!-- JavaScript se cards aayenge -->
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 The Kick Hub. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ===== WISHLIST LOAD =====
+    // LocalStorage se wishlist lo
+    let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+
+    function loadWishlist() {
+      let grid = document.getElementById('wishlistGrid');
+      let emptyMsg = document.getElementById('emptyMsg');
+
+      // Agar wishlist khali hai
+      if (wishlist.length === 0) {
+        emptyMsg.style.display = 'block';
+        grid.style.display = 'none';
+        return;
+      }
+
+      emptyMsg.style.display = 'none';
+      grid.innerHTML = '';
+
+      // Har item ka card banao
+      wishlist.forEach(function(item, index) {
+        let card = document.createElement('div');
+        card.className = 'wish-card';
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}"/>
+          <h3>${item.name}</h3>
+          <p class="price">${item.price}</p>
+          <button class="add-btn" onclick="addToCartFromWishlist('${item.name}', ${item.price}, '${item.img}')">Add to Cart</button>
+          <button class="remove-btn" onclick="removeFromWishlist(${index})">❌ Remove</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ===== REMOVE FROM WISHLIST =====
+    function removeFromWishlist(index) {
+      wishlist.splice(index, 1);
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      loadWishlist();
+    }
+
+    // ===== CART =====
+    function addToCartFromWishlist(name, price, img) {
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      let exists = cart.find(function(item) { 
+        return item.name === name; 
+      });
+      
+      if (exists) {
+        exists.qty++;
+      } else {
+        cart.push({ name: name, price: price, img: img, qty: 1 });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      window.location.href = 'cart.html';
+    }
+
+    // Page load pe wishlist dikhao
+    loadWishlist();
+    function updateCartCountGlobal() {
+      var cart = JSON.parse(localStorage.getItem('cart')) || [];
+      var count = cart.reduce(function(sum, item) { return sum + (item.qty || 1); }, 0);
+      var span = document.getElementById('cart-count');
+      if (span) span.textContent = count;
+    }
+    function updateCartCount() {
+      updateCartCountGlobal();
+    }
+    function updateAccountName() {
+      var profile = JSON.parse(localStorage.getItem('userProfile')) || { name: '' };
+      var span = document.getElementById('account-name');
+      if (span) span.textContent = profile.name ? ' ' + profile.name : '';
+    }
+    window.addEventListener('load', function() {
+      updateCartCountGlobal();
+      updateAccountName();
+    });
+  </script>
+
+</body>
+</html>

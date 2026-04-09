@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart - The Kick Hub</title>
+  <link rel="stylesheet" href="cart.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">👟 The Kick Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    </ul>
+    <div class="account-icon" onclick="window.location.href='account.html'" style="cursor:pointer;">
+      👤 <span id="account-name"></span>
+    </div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'" style="cursor:pointer;">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <section class="cart-hero">
+    <h1>Your Cart</h1>
+    <p>Review your selected shoes</p>
+  </section>
+
+  <section class="cart-section">
+    <div class="cart-items">
+      <h2>🛍️ Cart Items</h2>
+      <div id="cartItemsContainer"></div>
+    </div>
+
+    <div class="cart-summary">
+      <h2>🧾 Summary</h2>
+      <div class="summary-item">
+        <span>Subtotal</span>
+        <span id="subtotal">$0</span>
+      </div>
+      <div class="summary-item">
+        <span>Delivery</span>
+        <span style="color: #00cc66;">Free</span>
+      </div>
+      <hr/>
+      <div class="summary-item total">
+        <span>Total</span>
+        <span id="total">$0</span>
+      </div>
+      <button onclick="window.location.href='order.html'">Proceed to Order 🛍️</button>
+      <button class="continue-btn" onclick="window.location.href='products.html'">Continue Shopping</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 The Kick Hub. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // ===== CART LOAD =====
+    let cart = [];
+    let cartTotal = 0;
+
+    function loadCart() {
+      // Har baar localStorage se fresh data lo
+      cart = JSON.parse(localStorage.getItem('cart')) || [];
+      
+      let container = document.getElementById('cartItemsContainer');
+      container.innerHTML = '';
+      cartTotal = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty-msg">
+            <span>🛒</span>
+            Your cart is empty!
+            <a href="products.html">Shop Now</a>
+          </div>`;
+        updateTotal();
+        return;
+      }
+
+      cart.forEach(function(item, index) {
+        cartTotal += item.price * item.qty;
+        let div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}"/>
+          <div class="item-details">
+            <h3>${item.name}</h3>
+            <p class="item-price">$${item.price}</p>
+            <div class="quantity-control">
+              <button onclick="decreaseQty(${index})">−</button>
+              <span>${item.qty}</span>
+              <button onclick="increaseQty(${index})">+</button>
+            </div>
+          </div>
+          <button class="remove-btn" onclick="removeItem(${index})">🗑️ Remove</button>
+        `;
+        container.appendChild(div);
+      });
+
+      updateTotal();
+    }
+
+    function updateTotal() {
+      document.getElementById('subtotal').textContent = '$' + cartTotal;
+      document.getElementById('total').textContent = '$' + cartTotal;
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+
+    function increaseQty(index) {
+      cart[index].qty++;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    function decreaseQty(index) {
+      if (cart[index].qty <= 1) {
+        alert('⚠️ Minimum 1 item!');
+        return;
+      }
+      cart[index].qty--;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      loadCart();
+    }
+
+    function updateAccountName() {
+      let profile = JSON.parse(localStorage.getItem('userProfile')) || { name: '' };
+      document.getElementById('account-name').textContent = profile.name ? ' ' + profile.name : '';
+    }
+
+    // Page load pe cart dikhao
+    loadCart();
+    updateAccountName();
+  </script>
+
+</body>
+</html>

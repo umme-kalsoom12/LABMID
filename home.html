@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Kick Hub</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">👟 The Kick Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    </ul>
+    <div class="account-icon" onclick="window.location.href='account.html'" style="cursor:pointer;">
+      👤 <span id="account-name"></span>
+    </div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <h1>The kick hub</h1>
+    <p>Premium shoes for every occasion</p>
+    <button onclick="window.location.href='products.html'">Shop Now</button>
+  </section>
+
+  <section class="featured">
+    <h2>Featured Shoes</h2>
+    <div class="cards" id="featuredGrid">
+      <!-- Products loaded dynamically -->
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 The Kick Hub. All rights reserved.</p>
+  </footer>
+
+  <script src="home.js"></script>
+
+</body>
+</html>

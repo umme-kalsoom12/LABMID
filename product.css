@@ -1,0 +1,78 @@
+/* ===== PAGE TITLE ===== */
+.page-title {
+  text-align: center;
+  padding: 50px 20px 20px;
+}
+
+.page-title h1 {
+  font-size: 42px;
+  font-weight: 900;
+  color: #f0a500;
+}
+
+.page-title p {
+  font-size: 18px;
+  color: #aaaaaa;
+  margin-top: 10px;
+}
+
+/* ===== FILTER BUTTONS ===== */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 30px 20px;
+}
+
+.filter-btn {
+  padding: 10px 28px;
+  border: 2px solid #f0a500;
+  background: transparent;
+  color: #f0a500;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn:hover {
+  background: #f0a500;
+  color: #000000;
+}
+
+/* Active button — jo selected ho */
+.filter-btn.active {
+  background: #f0a500;
+  color: #000000;
+}
+
+/* ===== PRODUCTS GRID ===== */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  padding: 20px 40px 60px;
+}
+
+/* ===== CARD HIDDEN CLASS ===== */
+/* Jab filter lage to yeh class add hoti hai */
+.card.hidden {
+  display: none;
+}
+/* ===== WISHLIST BUTTON ===== */
+.card .wish-btn {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  color: #f0a500;
+  border: 1px solid #f0a500;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 8px;
+}
+.card .wish-btn:hover { background: #f0a500; color: #000; }
+.card .wish-btn.added { background: #f0a500; color: #000; }

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Order Detail - The Kick Hub</title>
+  <link rel="stylesheet" href="order.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">👟 The Kick Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    </ul>
+    <div class="account-icon" onclick="window.location.href='account.html'" style="cursor:pointer;">👤 <span id="account-name"></span></div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'" style="cursor:pointer;">🛒 <span id="cart-count">0</span></div>
+  </nav>
+
+  <!-- ORDER HERO -->
+  <section class="order-hero">
+    <h1>Order Details</h1>
+    <p>Fill in your details to place your order</p>
+  </section>
+
+  <!-- ORDER SECTION -->
+  <section class="order-section">
+
+    <!-- PERSONAL INFO -->
+    <div class="order-form">
+      <h2>📋 Personal Information</h2>
+
+      <input type="text" id="fullname" placeholder="Full Name" />
+      <input type="text" id="phone" placeholder="Phone Number" />
+      <input type="email" id="email" placeholder="Email Address" />
+
+      <h2>📍 Delivery Address</h2>
+
+      <input type="text" id="address" placeholder="Street Address" />
+      <input type="text" id="city" placeholder="City" />
+      <input type="text" id="zip" placeholder="Zip Code" />
+
+      <h2>💳 Payment Method</h2>
+
+      <div class="payment-options">
+        <label>
+          <input type="radio" name="payment" value="cod" checked />
+          Cash on Delivery
+        </label>
+      </div>
+
+      <button onclick="placeOrder()">Place Order 🛍️</button>
+
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="order-summary">
+      <h2>🧾 Order Summary</h2>
+      <div id="orderItemsContainer"></div>
+
+      <hr />
+
+      <div class="summary-item total">
+        <span>Total</span>
+        <span id="orderTotal">$0</span>
+      </div>
+
+      <div class="summary-item">
+        <span>Delivery</span>
+        <span style="color: #00cc66;">Free</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 The Kick Hub. All rights reserved.</p>
+  </footer>
+
+  <script src="order.js"></script>
+  <script>
+    function updateCartCountGlobal() {
+      var cart = JSON.parse(localStorage.getItem('cart')) || [];
+      var count = cart.reduce(function(sum, item) { return sum + (item.qty || 1); }, 0);
+      var span = document.getElementById('cart-count');
+      if (span) span.textContent = count;
+    }
+    window.addEventListener('load', updateCartCountGlobal);
+  </script>
+
+</body>
+</html>

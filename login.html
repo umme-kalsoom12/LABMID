@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - The Kick Hub</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="logo">👟 The Kick Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+    <div class="cart-icon" onclick="window.location.href='cart.html'" style="cursor:pointer;">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <section class="login-hero">
+    <h1>Sign Up</h1>
+    <p>Join The Kick Hub community</p>
+  </section>
+
+  <section class="login-section">
+    <div class="login-form">
+      <h2>📝 Sign Up Form</h2>
+      <form id="signupForm">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" required>
+        </div>
+        <div class="form-group">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" id="confirmPassword" required>
+        </div>
+        <button type="submit">Sign Up 🛍️</button>
+      </form>
+    </div>
+
+    <div class="login-summary">
+      <h2>🎉 Benefits</h2>
+      <div class="summary-item">
+        <span>Exclusive Deals</span>
+        <span>✅</span>
+      </div>
+      <div class="summary-item">
+        <span>Free Shipping</span>
+        <span>✅</span>
+      </div>
+      <div class="summary-item">
+        <span>Priority Support</span>
+        <span>✅</span>
+      </div>
+      <hr/>
+      <div class="summary-item total">
+        <span>Join Now</span>
+        <span>Free</span>
+      </div>
+      <p>Already have an account? <a href="#" onclick="alert('Login feature coming soon!')">Login here</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 The Kick Hub. All rights reserved.</p>
+  </footer>
+
+  <script src="login.js"></script>
+</body>
+</html>

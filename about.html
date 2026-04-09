@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About - The Kick Hub</title>
+  <link rel="stylesheet" href="about.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">👟 The Kick Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    </ul>
+    <div class="account-icon" onclick="window.location.href='account.html'" style="cursor:pointer;">👤 <span id="account-name"></span></div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'" style="cursor:pointer;">🛒 <span id="cart-count">0</span></div>
+  </nav>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <h1>About Us</h1>
+    <p>We are passionate about great footwear</p>
+  </section>
+
+  <!-- BRAND STORY -->
+  <section class="brand-story">
+    <div class="story-box">
+      <h2>Our Story</h2>
+      <p>The Kick Hub was founded in 2020 with one simple mission — to bring premium quality shoes to everyone. We believe that great footwear is not just about style, it is about confidence, comfort, and self expression.</p>
+    </div>
+
+    <div class="story-box">
+      <h2>Our Mission</h2>
+      <p>We are committed to providing the best shoes for men, women, and kids. Every pair in our collection is carefully selected to ensure top quality, durability, and style that lasts.</p>
+    </div>
+
+    <div class="story-box">
+      <h2>Why Choose Us?</h2>
+      <p>Premium quality, affordable prices, and a passion for footwear — that is what makes The Kick Hub different from the rest. Join thousands of happy customers who trust us.</p>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="stats">
+    <div class="stat-box">
+      <h3>5000+</h3>
+      <p>Happy Customers</p>
+    </div>
+    <div class="stat-box">
+      <h3>200+</h3>
+      <p>Shoe Styles</p>
+    </div>
+    <div class="stat-box">
+      <h3>4</h3>
+      <p>Years Experience</p>
+    </div>
+    <div class="stat-box">
+      <h3>50+</h3>
+      <p>Brands</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 The Kick Hub. All rights reserved.</p>
+  </footer>
+
+  <script src="about.js"></script>
+  <script>
+    function updateCartCountGlobal() {
+      var cart = JSON.parse(localStorage.getItem('cart')) || [];
+      var count = cart.reduce(function(sum, item) { return sum + (item.qty || 1); }, 0);
+      var span = document.getElementById('cart-count');
+      if (span) span.textContent = count;
+    }
+    function updateAccountName() {
+      var profile = JSON.parse(localStorage.getItem('userProfile')) || { name: '' };
+      var span = document.getElementById('account-name');
+      if (span) span.textContent = profile.name ? ' ' + profile.name : '';
+    }
+    window.addEventListener('load', function() {
+      updateCartCountGlobal();
+      updateAccountName();
+    });
+  </script>
+
+</body>
+</html>

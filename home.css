@@ -1,0 +1,304 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+  background-color: #0f0f0f;  /* Dark background */
+  color: #ffffff;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background-color: #1a1a1a;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #f0a500;  /* Golden color */
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #f0a500;  /* Hover pe golden */
+}
+
+.account-icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #f0a500;
+  margin-right: 14px;
+}
+
+.cart-icon {
+  font-size: 22px;
+  cursor: pointer;
+  color: #f0a500;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 90vh;
+  text-align: center;
+  background: linear-gradient(135deg, #1a1a1a, #0f0f0f);
+}
+
+.hero h1 {
+  font-size: 58px;
+  font-weight: 900;
+  color: #f0a500;
+}
+
+.hero p {
+  font-size: 20px;
+  color: #aaaaaa;
+  margin: 15px 0 30px;
+}
+
+.hero button {
+  padding: 14px 40px;
+  background-color: #f0a500;
+  color: #000000;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero button:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* ===== FEATURED SECTION ===== */
+.featured {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.featured h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #f0a500;
+}
+
+/* ===== CARDS ===== */
+.cards {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: #1a1a1a;
+  border-radius: 16px;
+  padding: 20px;
+  width: 220px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);  /* Hover pe upar jaye */
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+  font-size: 17px;
+}
+
+.card p {
+  color: #f0a500;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.card button {
+  margin-top: 12px;
+  width: 100%;
+  padding: 10px;
+  background: #f0a500;
+  color: #000000;
+  border: none;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.card button:hover {
+  background: #ffffff;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #1a1a1a;
+  color: #666666;
+  font-size: 14px;
+  margin-top: 40px;
+}
+/* ===== PAGE TITLE ===== */
+.page-title {
+  text-align: center;
+  padding: 50px 20px 20px;
+}
+
+.page-title h1 {
+  font-size: 42px;
+  font-weight: 900;
+  color: #f0a500;
+}
+
+.page-title p {
+  font-size: 18px;
+  color: #aaaaaa;
+  margin-top: 10px;
+}
+
+/* ===== FILTER BUTTONS ===== */
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 30px 20px;
+}
+
+.filter-btn {
+  padding: 10px 28px;
+  border: 2px solid #f0a500;
+  background: transparent;
+  color: #f0a500;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-btn:hover {
+  background: #f0a500;
+  color: #000000;
+}
+
+/* Active button — jo selected ho */
+.filter-btn.active {
+  background: #f0a500;
+  color: #000000;
+}
+
+/* ===== PRODUCTS GRID ===== */
+.products-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+  padding: 20px 40px 60px;
+}
+
+/* ===== CARD HIDDEN CLASS ===== */
+/* Jab filter lage to yeh class add hoti hai */
+.card.hidden {
+  display: none;
+}
+
+/* ===== CARD IMAGE ===== */
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card .price {
+  color: #f0a500;
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+/* ===== SIZE OPTIONS ===== */
+.size-options {
+  margin: 12px 0;
+}
+
+.size-label {
+  font-size: 14px;
+  color: #aaaaaa;
+  margin-bottom: 6px;
+}
+
+.sizes {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.sizes span {
+  padding: 6px 12px;
+  background: #333333;
+  color: #ffffff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+.sizes span:hover {
+  background: #f0a500;
+  color: #000000;
+}
+
+.sizes span.selected {
+  background: #f0a500;
+  color: #000000;
+}
+
+.size-options { width: 100%; margin-bottom: 12px; }
+.size-label { color: #aaa; font-size: 13px; margin-bottom: 8px; text-align: left; }
+.sizes { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.sizes span {
+  padding: 5px 10px; border: 1px solid #f0a500;
+  border-radius: 6px; color: #f0a500; font-size: 13px;
+  cursor: pointer; transition: 0.3s;
+}
+.sizes span:hover, .sizes span.selected { background: #f0a500; color: #000; font-weight: 700; }
+

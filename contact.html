@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact - The Kick Hub</title>
+  <link rel="stylesheet" href="contact.css" />
+
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">👟 The Kick Hub</div>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="wishlist.html">Wishlist ❤️</a></li>
+    </ul>
+    <div class="account-icon" onclick="window.location.href='account.html'" style="cursor:pointer;">👤 <span id="account-name"></span></div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'" style="cursor:pointer;">🛒 <span id="cart-count">0</span></div>
+  </nav>
+
+  <!-- CONTACT HERO -->
+  <section class="contact-hero">
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you!</p>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section">
+
+    <!-- CONTACT FORM -->
+    <div class="contact-form">
+      <h2>Send a Message</h2>
+
+      <input type="text" id="name" placeholder="Your Name" />
+      <input type="email" id="email" placeholder="Your Email" />
+      <input type="text" id="subject" placeholder="Subject" />
+      <textarea id="message" placeholder="Your Message" rows="5"></textarea>
+
+      <button onclick="sendMessage()">Send Message</button>
+    </div>
+
+    <!-- CONTACT INFO -->
+    <div class="contact-info">
+      <h2>Get In Touch</h2>
+
+      <div class="info-box">
+        <span>📍</span>
+        <p>123 Shoe Street, Karachi, Pakistan</p>
+      </div>
+
+      <div class="info-box">
+        <span>📞</span>
+        <p>+92 300 1234567</p>
+      </div>
+
+      <div class="info-box">
+        <span>📧</span>
+        <p>info@thekickhub.com</p>
+      </div>
+
+      <div class="info-box">
+        <span>🕐</span>
+        <p>Mon - Sat: 9am to 6pm</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 The Kick Hub. All rights reserved.</p>
+  </footer>
+
+  <script src="contact.js"></script>
+  <script>
+    function updateCartCountGlobal() {
+      var cart = JSON.parse(localStorage.getItem('cart')) || [];
+      var count = cart.reduce(function(sum, item) { return sum + (item.qty || 1); }, 0);
+      var span = document.getElementById('cart-count');
+      if (span) span.textContent = count;
+    }
+    function updateAccountName() {
+      var profile = JSON.parse(localStorage.getItem('userProfile')) || { name: '' };
+      var span = document.getElementById('account-name');
+      if (span) span.textContent = profile.name ? ' ' + profile.name : '';
+    }
+    window.addEventListener('load', function() {
+      updateCartCountGlobal();
+      updateAccountName();
+    });
+  </script>
+
+</body>
+</html>
